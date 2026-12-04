@@ -1089,11 +1089,8 @@ func (cfg *Config) TLSConfig() *tls.Config {
 		NextProtos:     []string{acmez.ACMETLS1Protocol},
 
 		// the rest recommended for modern TLS servers
-		MinVersion: tls.VersionTLS12,
-		CurvePreferences: []tls.CurveID{
-			tls.X25519,
-			tls.CurveP256,
-		},
+		// Leave key exchange selection to Go, including its hybrid post-quantum defaults.
+		MinVersion:               tls.VersionTLS12,
 		CipherSuites:             preferredDefaultCipherSuites(),
 		PreferServerCipherSuites: true,
 	}
